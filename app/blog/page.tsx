@@ -3,7 +3,7 @@ import Link from "next/link";
 import { blogDescription, posts } from "../../lib/blog";
 import { pageMetadata } from "../../lib/seo";
 
-export const metadata = pageMetadata("Блог Archa Apart Hotel", blogDescription, "/blog");
+export const metadata = pageMetadata("Отдых в Бишкеке: выбор номера и заезд — блог Archa Apart Hotel", blogDescription, "/blog");
 
 export default function BlogPage() {
   return (

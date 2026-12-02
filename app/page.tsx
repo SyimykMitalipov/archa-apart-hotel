@@ -8,7 +8,7 @@ import { hotel, hotelMaps, rooms } from "../lib/hotel";
 import { hotelSchema, pageMetadata } from "../lib/seo";
 
 export const metadata = pageMetadata(
-  "Archa Apart Hotel — апарт-отель в Бишкеке",
+  "Апарт-отель в Бишкеке — Archa Apart Hotel | Номера с кухней",
   hotel.description,
   "/",
 );
@@ -23,7 +23,7 @@ export default function Home() {
         <HeroCarousel />
         <div className="wrap hero-content">
           <h1 id="hotel-title">{hotel.name}</h1>
-          <p>Апарт-отель в Бишкеке</p>
+          <p>Апарт-отель в Бишкеке с кухней</p>
           <div className="hero-actions">
             <a className="button button-light" href="#booking">Забронировать</a>
             <a className="hero-gallery-link" href="#gallery">Смотреть фото</a>
@@ -47,7 +47,8 @@ export default function Home() {
       <section className="wrap rooms-section" id="rooms" aria-labelledby="rooms-title">
         <div className="section-heading">
           <h2 id="rooms-title">Номера и апартаменты</h2>
-          <p>Выберите подходящий вариант для вашей поездки</p>
+          <p>Апартаменты с отдельной спальней, семейный номер для поездки с детьми
+            или трёхместный номер с отдельными кроватями — выберите свой вариант в Бишкеке.</p>
         </div>
         <div className="rooms-grid">
           {rooms.map((room) => (
