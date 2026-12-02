@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, CarFront, Coffee, MapPin, Trees, Wifi } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CarFront, Coffee, CookingPot, MapPin, Trees } from "lucide-react";
+import { LandingMotion } from "../components/landing-motion";
+import { QuickBooking } from "../components/quick-booking";
+import "./landing.css";
 import { HeroCarousel } from "../components/hero-carousel";
 import { PhotoGallery } from "../components/photo-gallery";
 import { BookingSection } from "../components/booking-section";
@@ -15,37 +18,62 @@ export const metadata = pageMetadata(
 
 export default function Home() {
   return (
-    <main id="main">
+    <main id="main" className="home-page">
+      <LandingMotion />
       <script type="application/ld+json" dangerouslySetInnerHTML={{
         __html: JSON.stringify(hotelSchema).replace(/</g, "\\u003c"),
       }} />
       <section className="hero" aria-labelledby="hotel-title">
         <HeroCarousel />
-        <div className="wrap hero-content">
-          <h1 id="hotel-title">{hotel.name}</h1>
-          <p>Апарт-отель в Бишкеке с кухней</p>
+        <div className="hero-content">
+          <p className="hero-eyebrow">Archa Apart Hotel · Бишкек</p>
+          <h1 id="hotel-title">Бишкек ближе.<br />Отдых спокойнее.</h1>
+          <p className="hero-description">Номера с кухней, завтрак<br className="desktop-break" /> и уютный двор.</p>
           <div className="hero-actions">
-            <a className="button button-light" href="#booking">Забронировать</a>
-            <a className="hero-gallery-link" href="#gallery">Смотреть фото</a>
-            <span><ArrowDown aria-hidden="true" size={16} /> Запрос в WhatsApp</span>
+            <a className="button" href="#rooms">Выбрать номер <ArrowRight size={20} aria-hidden="true" /></a>
+            <a className="text-link" href={hotel.whatsapp}>Написать в WhatsApp <ArrowUpRight size={17} aria-hidden="true" /></a>
           </div>
+        </div>
+        <Link href="/rooms/family" className="hero-floating-photo" aria-label="Посмотреть семейный номер">
+          <Image src="/images/family.webp" alt="Семейный номер с двуспальной и двухъярусной кроватями"
+            fill sizes="(max-width: 640px) 170px, (max-width: 1000px) 36vw, 420px" />
+          <span>Для поездки с семьёй <ArrowUpRight size={18} aria-hidden="true" /></span>
+        </Link>
+      </section>
+      <div className="hero-reservation">
+        <QuickBooking whatsapp={hotel.whatsapp} />
+        <p>Прямой запрос в отель. Даты и стоимость подтвердит администратор.</p>
+      </div>
+      <div className="wrap info-strip">
+        <ul aria-label="Удобства">
+          <li><Coffee size={21} aria-hidden="true" /> Завтрак</li>
+          <li><CookingPot size={21} aria-hidden="true" /> Своя кухня</li>
+          <li><CarFront size={21} aria-hidden="true" /> Парковка</li>
+          <li><Trees size={21} aria-hidden="true" /> Детская площадка</li>
+        </ul>
+      </div>
+      <section className="wrap rooms-section" data-reveal id="rooms" aria-labelledby="rooms-title">
+        <div className="section-heading">
+          <h2 id="rooms-title">Пространство<br />для вашей поездки</h2>
+        </div>
+        <div className="rooms-grid">
+          {rooms.map((room) => (
+            <article className="room-card" data-reveal key={room.slug}>
+              <Link href={`/rooms/${room.slug}`} className="room-card-link">
+                <div className="room-image">
+                  <Image src={room.image} alt={room.imageAlt} fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1240px) 33vw, 390px" />
+                </div>
+                <h3>{room.name}</h3>
+                <p>{room.summary}</p>
+                <span className="text-link">Посмотреть номер <ArrowRight size={17} aria-hidden="true" /></span>
+              </Link>
+            </article>
+          ))}
         </div>
       </section>
 
-      <div className="wrap info-strip">
-        <div className="address">
-          <span><MapPin size={20} aria-hidden="true" /> {hotel.street}</span>
-          <a className="text-link" href="#location">На карте <ArrowUpRight size={16} aria-hidden="true" /></a>
-        </div>
-        <ul aria-label="Удобства">
-          <li><Coffee size={22} aria-hidden="true" /> Завтрак</li>
-          <li><Wifi size={22} aria-hidden="true" /> Wi-Fi</li>
-          <li><CarFront size={22} aria-hidden="true" /> Парковка</li>
-          <li><Trees size={22} aria-hidden="true" /> Детская площадка</li>
-        </ul>
-      </div>
-
-      <section className="wrap rooms-section" aria-labelledby="about-title">
+      <section className="wrap about-section" id="about" data-reveal aria-labelledby="about-title">
         <div className="section-heading">
           <h2 id="about-title">Отель с кухней для поездки в Бишкек</h2>
           <p>Archa Apart Hotel — апарт-отель на улице Линейной, 107/1.
@@ -59,31 +87,7 @@ export default function Home() {
         </div>
         <Link href="/blog/kak-vybrat-nomer" className="text-link">Как выбрать номер в гостинице →</Link>
       </section>
-
-      <section className="wrap rooms-section" id="rooms" aria-labelledby="rooms-title">
-        <div className="section-heading">
-          <h2 id="rooms-title">Номера и апартаменты</h2>
-          <p>Апартаменты с отдельной спальней, семейный номер для поездки с детьми
-            или трёхместный номер с отдельными кроватями — выберите свой вариант в Бишкеке.</p>
-        </div>
-        <div className="rooms-grid">
-          {rooms.map((room) => (
-            <article className="room-card" key={room.slug}>
-              <Link href={`/rooms/${room.slug}`} className="room-card-link">
-                <div className="room-image">
-                  <Image src={room.image} alt={room.imageAlt} fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1240px) 33vw, 390px" />
-                </div>
-                <h3>{room.name}</h3>
-                <p>{room.summary}</p>
-                <span className="text-link">Подробнее <ArrowRight size={17} aria-hidden="true" /></span>
-              </Link>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="courtyard" id="courtyard" aria-labelledby="courtyard-title">
+      <section className="courtyard" data-reveal id="courtyard" aria-labelledby="courtyard-title">
         <div className="wrap courtyard-inner">
           <div className="courtyard-photo">
             <Image src="/images/courtyard.webp" fill
@@ -92,14 +96,15 @@ export default function Home() {
           </div>
           <div className="section-heading">
             <h2 id="courtyard-title">Вечер во дворе</h2>
-            <p>Терраса и детская площадка</p>
+            <p>После городских прогулок — ужин на террасе, настольный теннис и время вместе. Во дворе есть детская площадка.</p>
+            <a href="#gallery" className="text-link">Посмотреть двор <ArrowRight size={17} aria-hidden="true" /></a>
           </div>
         </div>
       </section>
 
       <PhotoGallery />
 
-      <section className="wrap location" id="location" aria-labelledby="location-title">
+      <section className="wrap location" data-reveal id="location" aria-labelledby="location-title">
         <h2 id="location-title">Как добраться</h2>
         <address><MapPin size={20} aria-hidden="true" /> {hotel.city}, {hotel.street}</address>
         <nav className="map-links" aria-label="Открыть отель на карте">
@@ -111,7 +116,7 @@ export default function Home() {
         </nav>
       </section>
 
-      <section className="wrap rooms-section" aria-labelledby="questions-title">
+      <section className="wrap rooms-section questions-section" data-reveal aria-labelledby="questions-title">
         <div className="section-heading">
           <h2 id="questions-title">Проживание и бронирование: частые вопросы</h2>
         </div>

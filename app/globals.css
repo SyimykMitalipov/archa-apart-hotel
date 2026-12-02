@@ -1,11 +1,11 @@
 :root {
-  --paper: #faf8f3;
-  --green: #075633;
-  --ink: #102b20;
-  --muted: #4c554f;
-  --sage: #e1ebe1;
-  --amber: #a95016;
-  --line: #cdd2c8;
+  --paper: #fcfcf8;
+  --green: #627343;
+  --ink: #292e28;
+  --muted: #586052;
+  --sage: #ecf1e5;
+  --amber: #57663c;
+  --line: #dce1d5;
 }
 
 * { box-sizing: border-box; }
@@ -16,7 +16,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 16px;
   line-height: 1.55;
 }
@@ -70,7 +70,7 @@ img { display: block; }
   line-height: 1.25;
 }
 
-.button:hover { background: #064528; }
+.button:hover { background: #4e5d34; }
 .button-light { background: var(--paper); color: var(--green); }
 .button-light:hover { background: var(--sage); }
 
@@ -623,3 +623,32 @@ body:has(> [data-hotel-links]) > :is(.site-header, .site-footer, .floating-whats
 .stay-questions summary { cursor: pointer; font-size: 1.08rem; font-weight: 650; }
 .stay-questions summary:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
 .stay-questions p { margin-block: 12px; }
+
+.mobile-navigation { display: none; }
+.button { border-radius: 999px; font-weight: 600; gap: 10px; transition: background .2s, transform .2s; }
+.button:hover { transform: translateY(-2px); }
+.section-heading { border: 0; padding-left: 0; }
+.section-heading p { max-width: 65ch; }
+.section-heading p + p { margin-top: 16px; }
+.room-image, .courtyard-photo { border-radius: 24px; }
+.room-card h3 { font-size: clamp(21px, 2.1vw, 28px); }
+.site-footer { background: var(--sage); padding-block: 34px; }
+.site-footer p { font-size: 13px; margin-top: 5px; }
+
+@font-face { font-family: "Manrope"; src: url("/fonts/manrope-regular.woff2") format("woff2"); font-weight: 400 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("/fonts/manrope-semibold.woff2") format("woff2"); font-weight: 600 800; font-style: normal; font-display: swap; }
+
+@media (max-width: 860px) {
+  .site-header .header-inner { flex-wrap: nowrap; min-height: 76px; padding-block: 8px; }
+  .site-header .header-inner > nav { display: none; }
+  .mobile-navigation { display: block; position: relative; }
+  .mobile-navigation summary { cursor: pointer; padding: 10px 4px; font-size: 13px; }
+  .site-header .mobile-navigation nav { position: absolute; right: 0; top: calc(100% + 12px); min-width: 210px; padding: 14px 18px; display: grid; gap: 2px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 10px 30px #29342312; }
+  .header-cta { margin-left: auto; }
+  .site-header { position: relative; z-index: 5; }
+  .site-footer { padding-bottom: 90px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+  .button:hover { transform: none; }
+}

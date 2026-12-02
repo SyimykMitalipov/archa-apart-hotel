@@ -11,12 +11,22 @@ export function Header() {
         </Link>
         <nav aria-label="Главная навигация">
           <Link href="/#rooms">Номера</Link>
-          <Link href="/#courtyard">Двор</Link>
+          <Link href="/#about">Об отеле</Link>
           <Link href="/#gallery">Фото</Link>
-          <Link href="/#location">Как добраться</Link>
+          <Link href="/#location">Контакты</Link>
           <Link href="/blog">Блог</Link>
         </nav>
         <Link className="button header-cta" href="/#booking">Забронировать</Link>
+        <details className="mobile-navigation">
+          <summary>Меню</summary>
+          <nav aria-label="Мобильная навигация">
+            <Link href="/#rooms">Номера</Link>
+            <Link href="/#about">Об отеле</Link>
+            <Link href="/#gallery">Фото</Link>
+            <Link href="/#location">Контакты</Link>
+            <Link href="/blog">Блог</Link>
+          </nav>
+        </details>
       </div>
     </header>
   );
@@ -26,11 +36,12 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="wrap footer-inner">
-        <span>{hotel.name}</span>
+        <div><strong>{hotel.name}</strong><p>{hotel.city}, {hotel.street}</p></div>
         <Link href="/blog">Блог</Link>
         <a href={hotel.instagram}>Instagram</a>
         <a href={hotel.booking}>Booking.com</a>
-        <a href={hotel.whatsapp}>WhatsApp {hotel.phone}</a>
+        <a href={hotel.whatsapp}>WhatsApp</a>
+        <a href={`tel:${hotel.phone.replace(/\s/g, "")}`}>{hotel.phone}</a>
       </div>
     </footer>
   );

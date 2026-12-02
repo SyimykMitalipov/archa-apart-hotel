@@ -7,7 +7,7 @@ export const posts = [
     slug: "kak-vybrat-nomer",
     title: "Как выбрать гостиницу в Бишкеке: кухня и номера для семьи",
     description: "Выбираете отель в Бишкеке? Сравните кухню, спальные места и парковку. Посмотрите апартаменты, семейный и трёхместный номера Archa Apart Hotel.",
-    image: "/images/apartment.webp",
+    image: "/images/hero-livingroom.webp",
     imageAlt: "Гостиная апартаментов Archa с диваном и обеденным столом",
     sections: [
       {

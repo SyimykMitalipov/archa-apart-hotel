@@ -27,7 +27,7 @@ export default async function RoomPage({ params }: RoomPageProps) {
   const room = rooms.find((entry) => entry.slug === slug);
   if (!room) notFound();
 
-  const livingRoom = room.slug === "triple" ? "/images/hero.webp" : "/images/apartment.webp";
+  const livingRoom = room.slug === "triple" ? "/images/hero.webp" : "/images/hero-livingroom.webp";
   const details = [
     { src: livingRoom, label: "Гостиная" },
     { src: "/images/kitchen.webp", label: "Кухня" },

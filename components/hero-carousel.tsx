@@ -5,8 +5,8 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 
 const slides = [
-  { src: "/images/hero.webp", alt: "Гостиная апартаментов Archa с жёлтым диваном" },
-  { src: "/images/apartment.webp", alt: "Гостиная с обеденным столом и жёлтым диваном" },
+  { src: "/images/hero-livingroom.webp", alt: "Гостиная апартаментов Archa с жёлтым диваном" },
+  { src: "/images/triple.webp", alt: "Трёхместный номер с отдельными кроватями" },
   { src: "/images/covered-terrace.webp", alt: "Крытая терраса с большим столом и настольным теннисом" },
   { src: "/images/kitchen.webp", alt: "Кухня апартаментов с плитой и холодильником" },
   {
