@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { hotel, hotelCoordinates } from "./hotel";
+import { hotel, hotelCoordinates, hotelMaps, type rooms } from "./hotel";
 
 function configuredOrigin() {
   const productionHost = process.env.VERCEL_ENV === "production"
@@ -22,7 +22,12 @@ export const indexable = siteOrigin?.startsWith("https://") === true &&
   (process.env.SITE_INDEXABLE === "true" ||
     (process.env.VERCEL_ENV === "production" && process.env.SITE_INDEXABLE !== "false"));
 
-export function pageMetadata(title: string, description: string, path: string): Metadata {
+type PageImage = { src: string; alt: string };
+
+export function pageMetadata(
+  title: string, description: string, path: string,
+  image: PageImage = { src: "/images/hero.webp", alt: "Гостиная Archa Apart Hotel в Бишкеке" },
+): Metadata {
   const url = siteOrigin ? new URL(path, siteOrigin).href : undefined;
 
   return {
@@ -37,9 +42,10 @@ export function pageMetadata(title: string, description: string, path: string): 
       locale: "ru_KG",
       siteName: hotel.name,
       url,
-      images: siteOrigin ? [{ url: "/images/brand.webp", alt: "Логотип Archa Apart Hotel" }] : undefined,
+      images: siteOrigin ? [{ url: image.src, alt: image.alt }] : undefined,
     },
-    twitter: { card: "summary", title, description },
+    twitter: { card: "summary_large_image", title, description,
+      images: siteOrigin ? [{ url: image.src, alt: image.alt }] : undefined },
   };
 }
 
@@ -62,7 +68,7 @@ export const hotelSchema = {
   },
   geo: { "@type": "GeoCoordinates", ...hotelCoordinates },
   hasMap: hotel.map,
-  sameAs: [hotel.map, hotel.booking, hotel.instagram],
+  sameAs: [...hotelMaps.map(({ href }) => href), hotel.booking, hotel.instagram],
   amenityFeature: ["Wi-Fi", "Частная парковка", "Терраса", "Детская площадка"].map((name) => ({
     "@type": "LocationFeatureSpecification",
     name,
@@ -80,5 +86,24 @@ export function roomBreadcrumbSchema(name: string, slug: string) {
       { "@type": "ListItem", position: 1, name: hotel.name, item: `${siteOrigin}/` },
       { "@type": "ListItem", position: 2, name, item: `${siteOrigin}/rooms/${slug}` },
     ],
+  };
+}
+
+// Describe photographed room features without inventing prices, ratings or availability.
+export function roomSchema(room: (typeof rooms)[number]) {
+  if (!siteOrigin) return undefined;
+  const url = new URL(`/rooms/${room.slug}`, siteOrigin).href;
+  return {
+    "@context": "https://schema.org",
+    "@type": "HotelRoom",
+    "@id": `${url}#room`,
+    url,
+    name: `${room.name} — ${hotel.name}, ${hotel.city}`,
+    description: room.seoDescription,
+    image: new URL(room.image, siteOrigin).href,
+    containedInPlace: { "@type": "Hotel", "@id": `${siteOrigin}/#hotel`, name: hotel.name, url: siteOrigin },
+    amenityFeature: ["Кухня", "Гостиная", "Душевая"].map((name) => ({
+      "@type": "LocationFeatureSpecification", name, value: true,
+    })),
   };
 }

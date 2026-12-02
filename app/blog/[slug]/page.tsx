@@ -17,7 +17,8 @@ export async function generateMetadata({ params }: PostPageProps) {
   const post = posts.find((entry) => entry.slug === slug);
   if (!post) notFound();
 
-  return pageMetadata(post.title, post.description, `/blog/${post.slug}`);
+  return pageMetadata(post.title, post.description, `/blog/${post.slug}`,
+    { src: post.image, alt: post.imageAlt });
 }
 
 export default async function PostPage({ params }: PostPageProps) {

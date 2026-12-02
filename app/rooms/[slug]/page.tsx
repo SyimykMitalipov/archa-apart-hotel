@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { BookingSection } from "../../../components/booking-section";
 import { hotel, rooms } from "../../../lib/hotel";
-import { pageMetadata, roomBreadcrumbSchema } from "../../../lib/seo";
+import { pageMetadata, roomBreadcrumbSchema, roomSchema } from "../../../lib/seo";
 
 type RoomPageProps = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -18,7 +18,8 @@ export async function generateMetadata({ params }: RoomPageProps) {
   const room = rooms.find((entry) => entry.slug === slug);
   if (!room) notFound();
 
-  return pageMetadata(`${room.name} в Бишкеке — ${hotel.name}`, room.description, `/rooms/${room.slug}`);
+  return pageMetadata(`${room.name} в Бишкеке — ${hotel.name}`, room.seoDescription, `/rooms/${room.slug}`,
+    { src: room.image, alt: room.imageAlt });
 }
 
 export default async function RoomPage({ params }: RoomPageProps) {
@@ -33,12 +34,18 @@ export default async function RoomPage({ params }: RoomPageProps) {
     { src: "/images/bathroom.webp", label: "Душевая" },
   ];
   const breadcrumb = roomBreadcrumbSchema(room.name, room.slug);
+  const structuredRoom = roomSchema(room);
 
   return (
     <main id="main">
       {breadcrumb && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{
           __html: JSON.stringify(breadcrumb).replace(/</g, "\\u003c"),
+        }} />
+      )}
+      {structuredRoom && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredRoom).replace(/</g, "\\u003c"),
         }} />
       )}
       <article className="wrap room-detail">
@@ -51,7 +58,7 @@ export default async function RoomPage({ params }: RoomPageProps) {
         <div className="room-detail-grid">
           <div>
             <p className="eyebrow">{hotel.name} · {hotel.city}</p>
-            <h1>{room.name}</h1>
+            <h1>{room.name} в Бишкеке</h1>
             <p>{room.description}</p>
             <a href="#booking" className="button">Забронировать</a>
           </div>

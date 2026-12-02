@@ -8,7 +8,7 @@ import { hotel, hotelMaps, rooms } from "../lib/hotel";
 import { hotelSchema, pageMetadata } from "../lib/seo";
 
 export const metadata = pageMetadata(
-  "Archa Apart Hotel — апарт-отель в Бишкеке",
+  "Archa Apart Hotel — гостиница с кухней в Бишкеке",
   hotel.description,
   "/",
 );
@@ -23,7 +23,7 @@ export default function Home() {
         <HeroCarousel />
         <div className="wrap hero-content">
           <h1 id="hotel-title">{hotel.name}</h1>
-          <p>Апарт-отель в Бишкеке</p>
+          <p>Апарт-отель в Бишкеке с кухней</p>
           <div className="hero-actions">
             <a className="button button-light" href="#booking">Забронировать</a>
             <a className="hero-gallery-link" href="#gallery">Смотреть фото</a>
@@ -44,10 +44,24 @@ export default function Home() {
         </ul>
       </div>
 
+      <section className="wrap rooms-section" aria-labelledby="about-title">
+        <div className="section-heading">
+          <h2 id="about-title">Отель с кухней для поездки в Бишкек</h2>
+          <p>Archa Apart Hotel — апарт-отель на улице Линейной, 107/1.
+            Если вы ищете гостиницу в Бишкеке с кухней, здесь можно выбрать апартаменты
+            с отдельной спальней, семейный или трёхместный номер.</p>
+          <p>В номерах есть кухня и душевая, а на территории — Wi-Fi, частная парковка,
+            терраса и детская площадка. Посмотрите фотографии и планировку перед
+            бронированием, а стоимость проживания на ваши даты уточните напрямую у отеля.</p>
+        </div>
+        <Link href="/blog/kak-vybrat-nomer" className="text-link">Как выбрать номер в гостинице →</Link>
+      </section>
+
       <section className="wrap rooms-section" id="rooms" aria-labelledby="rooms-title">
         <div className="section-heading">
           <h2 id="rooms-title">Номера и апартаменты</h2>
-          <p>Выберите подходящий вариант для вашей поездки</p>
+          <p>Апартаменты с отдельной спальней, семейный номер для поездки с детьми
+            или трёхместный номер с отдельными кроватями — выберите свой вариант в Бишкеке.</p>
         </div>
         <div className="rooms-grid">
           {rooms.map((room) => (
@@ -92,6 +106,53 @@ export default function Home() {
             </a>
           ))}
         </nav>
+      </section>
+
+      <section className="wrap rooms-section" aria-labelledby="questions-title">
+        <div className="section-heading">
+          <h2 id="questions-title">Проживание и бронирование: частые вопросы</h2>
+        </div>
+        <div className="stay-questions">
+          <details>
+            <summary>Сколько стоит номер в гостинице?</summary>
+            <p>Уточните стоимость проживания в Archa Apart Hotel на ваши даты:
+              укажите заезд, выезд, категорию номера и число гостей.
+              Администратор ответит в WhatsApp и подтвердит наличие мест.
+              Отправка запроса ещё не означает подтверждение бронирования.</p>
+            <a href="#booking" className="text-link">Запросить цену и свободные даты →</a>
+          </details>
+          <details>
+            <summary>Есть ли в номерах собственная кухня?</summary>
+            <p>Да. В апартаментах, семейном и трёхместном номерах есть кухня,
+              где можно приготовить еду. Фотографии кухни и душевой есть на странице каждой категории.</p>
+            <Link href="/rooms/one-bedroom" className="text-link">Апартаменты с кухней в Бишкеке →</Link>
+          </details>
+          <details>
+            <summary>Подходит ли отель для проживания с детьми?</summary>
+            <p>Для семейной поездки есть номер с двуспальной и двухъярусной кроватями,
+              кухней и гостиной. Во дворе находится детская площадка.
+              При бронировании сообщите число взрослых и возраст детей.</p>
+            <Link href="/rooms/family" className="text-link">Семейный номер →</Link>
+          </details>
+          <details>
+            <summary>Есть ли у гостиницы парковка?</summary>
+            <p>На территории Archa Apart Hotel есть частная парковка.
+              Если приезжаете на машине, уточните у администратора наличие места и въезд.</p>
+          </details>
+          <details>
+            <summary>Как забронировать номер напрямую у отеля?</summary>
+            <p>Заполните форму на сайте: она подготовит сообщение в WhatsApp.
+              Также можно позвонить по номеру {hotel.phone}.
+              Даты, стоимость и условия проживания подтвердит администратор.</p>
+            <a href={`tel:${hotel.phone.replace(/\s/g, "")}`} className="text-link">Позвонить в отель →</a>
+          </details>
+          <details>
+            <summary>Где найти отель на карте Бишкека?</summary>
+            <p>Адрес гостиницы: {hotel.city}, {hotel.street}.
+              В разделе «Как добраться» есть ссылки на 2ГИС, Google Maps и Яндекс Карты.</p>
+            <a href="#location" className="text-link">Показать отель на карте →</a>
+          </details>
+        </div>
       </section>
 
       <BookingSection />
