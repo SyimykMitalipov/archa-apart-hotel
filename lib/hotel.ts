@@ -9,7 +9,7 @@ export const hotel = {
   map: "https://2gis.kg/bishkek/firm/70000001118204069",
   booking: "https://www.booking.com/hotel/kg/archa-apart-bishkek.ru.html",
   instagram: "https://www.instagram.com/archa_apart_hotel/",
-  description: "Archa Apart Hotel в Бишкеке: апартаменты и номера с кухней, семейный и трёхместный варианты. Wi-Fi, парковка и детская площадка. Линейная, 107/1.",
+  description: "Гостиница Archa Apart Hotel в Бишкеке: апартаменты и номера с собственной кухней. Семейное размещение, Wi-Fi и парковка. Узнайте цены и забронируйте напрямую.",
 };
 
 export const hotelMaps = [

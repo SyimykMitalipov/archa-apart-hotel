@@ -39,3 +39,7 @@ Search Console в этой задаче не настраивался, sitemap �
 - https://developers.google.com/search/docs/crawling-indexing/special-tags
 - https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
 - https://developers.google.com/search/docs/fundamentals/get-started-developers
+
+## Расширение семантики
+
+Подсказки, отбор запросов и ограничения измерений: [keyword-research/README.md](keyword-research/README.md). На главной добавлены описание гостиницы и вопросы про кухню, цены, парковку, детей и прямое бронирование; статья о выборе номера расширена.
