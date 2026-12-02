@@ -69,7 +69,7 @@ export const hotelSchema = {
   geo: { "@type": "GeoCoordinates", ...hotelCoordinates },
   hasMap: hotel.map,
   sameAs: [...hotelMaps.map(({ href }) => href), hotel.booking, hotel.instagram],
-  amenityFeature: ["Wi-Fi", "Частная парковка", "Терраса", "Детская площадка"].map((name) => ({
+  amenityFeature: ["Завтрак", "Wi-Fi", "Частная парковка", "Терраса", "Детская площадка"].map((name) => ({
     "@type": "LocationFeatureSpecification",
     name,
     value: true,

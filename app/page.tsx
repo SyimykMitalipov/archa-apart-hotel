@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, CarFront, MapPin, Trees, Wifi } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, CarFront, Coffee, MapPin, Trees, Wifi } from "lucide-react";
 import { HeroCarousel } from "../components/hero-carousel";
 import { PhotoGallery } from "../components/photo-gallery";
 import { BookingSection } from "../components/booking-section";
@@ -38,6 +38,7 @@ export default function Home() {
           <a className="text-link" href="#location">На карте <ArrowUpRight size={16} aria-hidden="true" /></a>
         </div>
         <ul aria-label="Удобства">
+          <li><Coffee size={22} aria-hidden="true" /> Завтрак</li>
           <li><Wifi size={22} aria-hidden="true" /> Wi-Fi</li>
           <li><CarFront size={22} aria-hidden="true" /> Парковка</li>
           <li><Trees size={22} aria-hidden="true" /> Детская площадка</li>
@@ -53,6 +54,8 @@ export default function Home() {
           <p>В номерах есть кухня и душевая, а на территории — Wi-Fi, частная парковка,
             терраса и детская площадка. Посмотрите фотографии и планировку перед
             бронированием, а стоимость проживания на ваши даты уточните напрямую у отеля.</p>
+          <p>Ищете гостиницу в Бишкеке с завтраком? В Archa Apart Hotel есть завтрак —
+            состав, время подачи и условия уточните при бронировании.</p>
         </div>
         <Link href="/blog/kak-vybrat-nomer" className="text-link">Как выбрать номер в гостинице →</Link>
       </section>
@@ -113,6 +116,11 @@ export default function Home() {
           <h2 id="questions-title">Проживание и бронирование: частые вопросы</h2>
         </div>
         <div className="stay-questions">
+          <details>
+            <summary>Есть ли завтрак в отеле?</summary>
+            <p>Да, в Archa Apart Hotel есть завтрак. Уточните состав, время подачи
+              и условия у администратора при бронировании.</p>
+          </details>
           <details>
             <summary>Сколько стоит номер в гостинице?</summary>
             <p>Уточните стоимость проживания в Archa Apart Hotel на ваши даты:
