@@ -11,7 +11,7 @@ export function Header() {
         </Link>
         <nav aria-label="Главная навигация">
           <Link href="/#rooms">Номера</Link>
-          <Link href="/#about">Об отеле</Link>
+          <Link href="/#reviews">Отзывы</Link>
           <Link href="/#gallery">Фото</Link>
           <Link href="/#location">Контакты</Link>
           <Link href="/blog">Блог</Link>
@@ -22,6 +22,7 @@ export function Header() {
           <nav aria-label="Мобильная навигация">
             <Link href="/#rooms">Номера</Link>
             <Link href="/#about">Об отеле</Link>
+            <Link href="/#reviews">Отзывы</Link>
             <Link href="/#gallery">Фото</Link>
             <Link href="/#location">Контакты</Link>
             <Link href="/blog">Блог</Link>
