@@ -203,3 +203,42 @@ body:has(.home-page) .brand img { width: 155px; }
   .home-page [data-reveal] { opacity: 1; translate: none; transition: none; }
   .home-page .room-image img, .hero-floating-photo img { transition: none; }
 }
+
+/* Server-rendered review excerpts: no third-party widget or tracking script. */
+.home-page .guest-reviews { padding-block: 36px 80px; }
+.reviews-heading { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 30px; }
+.reviews-heading h2 { font-size: clamp(30px, 3.8vw, 50px); font-weight: 600; line-height: 1.15; letter-spacing: -.035em; }
+.reviews-eyebrow { color: var(--green); font-size: 12px; text-transform: uppercase; letter-spacing: .13em; margin-bottom: 16px; }
+.reviews-heading > p { max-width: 36ch; color: var(--muted); font-size: 16px; }
+.review-platforms { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.review-platform { display: grid; grid-template-columns: auto 1fr; gap: 12px 24px; padding: 26px; border: 1px solid var(--line); border-radius: 26px; background: #fff; text-decoration: none; transition: border-color .2s; }
+.review-platform:hover { border-color: var(--green); }
+.review-platform-name { grid-column: 1 / -1; width: fit-content; padding: 5px 11px; border-radius: 9px; font-size: 13px; font-weight: 700; }
+.review-platform-booking { color: #003580; background: #edf3fc; }
+.review-platform-2gis { color: #35651b; background: #edf5df; }
+.review-platform-score { display: flex; align-items: baseline; gap: 7px; }
+.review-platform-score > strong { font-size: 52px; line-height: 1.2; font-weight: 600; letter-spacing: -.05em; }
+.review-platform-score > span { color: var(--muted); font-size: 17px; }
+.review-platform-detail { display: grid; gap: 3px; align-content: center; font-size: 14px; }
+.review-platform-detail > span { color: var(--muted); }
+.review-platform-action { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 14px; margin-top: 5px; color: var(--green); font-size: 14px; font-weight: 600; }
+.guest-review-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
+.guest-review { display: flex; flex-direction: column; margin: 0; padding: 24px; border-radius: 24px; background: var(--sage); }
+.guest-review > svg { color: var(--green); margin-bottom: 18px; }
+.guest-review blockquote { margin: 0 0 26px; font-size: 16px; line-height: 1.65; }
+.guest-review blockquote p { margin: 0; }
+.guest-review figcaption { display: grid; gap: 5px; margin-top: auto; font-size: 13px; }
+.guest-review figcaption > span { color: var(--muted); font-size: 12px; }
+.guest-review figcaption a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; color: var(--green); text-underline-offset: 4px; }
+.reviews-note { margin-top: 20px; max-width: 90ch; font-size: 12px; line-height: 1.6; color: var(--muted); }
+@media (max-width: 1000px) { .guest-review-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) {
+  .home-page .guest-reviews { padding-block: 20px 44px; }
+  .reviews-heading { display: block; margin-bottom: 24px; }
+  .reviews-heading > p { margin-top: 18px; font-size: 15px; }
+  .review-platforms, .guest-review-grid { grid-template-columns: 1fr; gap: 14px; }
+  .review-platform { padding: 22px; }
+  .guest-review { padding: 22px; }
+  .guest-review blockquote { margin-bottom: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .review-platform { transition: none; } }

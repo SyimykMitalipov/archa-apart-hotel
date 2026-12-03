@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CarFront, Coffee, CookingPot, MapPin, Trees } from "lucide-react";
 import { LandingMotion } from "../components/landing-motion";
 import { QuickBooking } from "../components/quick-booking";
+import { GuestReviews } from "../components/guest-reviews";
 import "./landing.css";
 import { HeroCarousel } from "../components/hero-carousel";
 import { PhotoGallery } from "../components/photo-gallery";
@@ -103,6 +104,8 @@ export default function Home() {
       </section>
 
       <PhotoGallery />
+
+      <GuestReviews />
 
       <section className="wrap location" data-reveal id="location" aria-labelledby="location-title">
         <h2 id="location-title">Как добраться</h2>
