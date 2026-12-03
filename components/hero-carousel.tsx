@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 
 const slides = [
   { src: "/images/hero-livingroom.webp", alt: "Гостиная апартаментов Archa с жёлтым диваном" },
@@ -59,9 +58,8 @@ export function HeroCarousel() {
     };
   }, [paused, active, loaded]);
 
-  function move(step: number) {
+  function select(next: number) {
     setPaused(true);
-    const next = (active + step + slides.length) % slides.length;
     setLoaded((current) => current.includes(next) ? current : [...current, next]);
     setPending(next);
     if (ready.current.has(next)) setActive(next);
@@ -84,18 +82,14 @@ export function HeroCarousel() {
           </div>
         ))}
       </div>
-      <div className="hero-controls" role="group" aria-label="Фотографии отеля">
-        <button type="button" onClick={() => move(-1)} aria-label="Предыдущее фото на главной">
-          <ChevronLeft size={19} aria-hidden="true" />
-        </button>
-        <span aria-live={paused ? "polite" : "off"}>{active + 1} / {slides.length}</span>
-        <button type="button" onClick={() => move(1)} aria-label="Следующее фото на главной">
-          <ChevronRight size={19} aria-hidden="true" />
-        </button>
-        <button type="button" className="hero-autoplay" onClick={() => { setPending(null); setPaused(!paused); }}
-          aria-label={paused ? "Продолжить показ фото" : "Приостановить показ фото"}>
-          {paused ? <Play size={17} aria-hidden="true" /> : <Pause size={17} aria-hidden="true" />}
-        </button>
+      <div className="hero-pagination" role="group" aria-label="Фотографии отеля">
+        {slides.map((slide, index) => (
+          <button key={slide.src} type="button" onClick={() => select(index)}
+            aria-label={`${slide.alt}. Показать фото и остановить автопоказ`}
+            aria-pressed={active === index}>
+            <span aria-hidden="true" />
+          </button>
+        ))}
       </div>
     </>
   );
