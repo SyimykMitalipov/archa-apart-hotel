@@ -47,3 +47,42 @@ export const rooms = [
     imageAlt: "Трёхместный номер с тремя отдельными кроватями",
   },
 ] as const;
+
+import { translate, type Lang } from "./i18n";
+
+export function hotelDescription(lang: Lang) {
+  return translate(lang)(hotel.description,
+    "Stay in Bishkek at Archa Apart Hotel. Rooms with private kitchens, breakfast available, Wi-Fi, a playground and parking. Ask the hotel directly about rates.",
+    "Бишкектеги Archa Apart Hotel мейманканасы. Өзүнчө ашканасы бар бөлмөлөр, эртең мененки тамак, Wi-Fi, оюн аянтчасы жана унаа токтотуучу жай. Баасын тактаңыз.");
+}
+
+export function roomsFor(lang: Lang) {
+  const t = translate(lang);
+  return rooms.map(room => {
+    const details = {
+      "one-bedroom": [
+        t(room.name, "One-bedroom apartment", "Бир уктоочу бөлмөлүү батир"),
+        t(room.summary, "Kitchen · Living room · Separate bedroom", "Ашкана · Конок бөлмө · Уктоочу бөлмө"),
+        t(room.description, "With a separate bedroom, a living room and an equipped kitchen, you can cook and enjoy the evening while someone else sleeps.",
+          "Батирде өзүнчө уктоочу бөлмө, конок бөлмө жана жабдылган ашкана бар. Бирөө уктап жатканда, башкалары тамак жасап, конок бөлмөдө эс ала алышат."),
+        t(room.imageAlt, "Living room with a yellow sofa and dining table", "Сары диван жана үстөл коюлган конок бөлмө"),
+      ],
+      family: [
+        t(room.name, "Family room", "Үй-бүлөлүк бөлмө"),
+        t(room.summary, "Double bed and bunk beds", "Эки кишилик жана эки кабаттуу керебеттер"),
+        t(room.description, "A double bed and bunk beds, a living room, a kitchen and a shower. Children can play in the courtyard. Tell us how many adults and children are coming so we can confirm the sleeping arrangements.",
+          "Эки кишилик жана эки кабаттуу керебеттер, конок бөлмө, ашкана жана душ бар. Короодо балдар аянтчасы бар. Жатак орундарын тактоо үчүн чоңдордун жана балдардын санын жазыңыз."),
+        t(room.imageAlt, "Double bed and bunk beds in the family room", "Үй-бүлөлүк бөлмөдөгү эки кишилик жана эки кабаттуу керебеттер"),
+      ],
+      triple: [
+        t(room.name, "Triple room", "Үч кишилик бөлмө"),
+        t(room.summary, "Three separate beds", "Үч өзүнчө керебет"),
+        t(room.description, "Three separate beds, a living room, a kitchen and a shower. See the layout below and send us your dates to check availability.",
+          "Үч өзүнчө керебет, конок бөлмө, ашкана жана душ бар. Сүрөттөрдү карап, бош орундарды тактоо үчүн келүү жана кетүү күндөрүн жазыңыз."),
+        t(room.imageAlt, "Three single beds in the triple room", "Бөлмөдөгү үч өзүнчө керебет"),
+      ],
+    };
+    const [name, summary, description, imageAlt] = details[room.slug];
+    return { ...room, name, summary, description, imageAlt, seoDescription: lang === "ru" ? room.seoDescription : description };
+  });
+}

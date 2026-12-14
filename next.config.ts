@@ -13,6 +13,16 @@ const config: NextConfig = {
     qualities: [75],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
   },
+  async redirects() {
+    return ["/", "/links", "/rooms/:slug", "/blog", "/blog/:slug"].flatMap(source => {
+      const suffix = source === "/" ? "" : source;
+      return [
+        { source, has: [{ type: "host" as const, value: "(?:www\\.)?archaaparthotel\\.com" }],
+          destination: `/en${suffix}`, permanent: false },
+        { source, destination: `/ru${suffix}`, permanent: false },
+      ];
+    });
+  },
   async headers() {
     const development = process.env.NODE_ENV === "development";
     const csp = [

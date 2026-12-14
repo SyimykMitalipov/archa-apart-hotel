@@ -1,13 +1,16 @@
 "use client";
 
+import { translate, type Lang } from "../lib/i18n";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useRef, useState } from "react";
-import { photoGroups } from "../lib/photos";
+import { photosFor } from "../lib/photos";
 
-const photos = photoGroups.flatMap(({ photos }) => [...photos]);
 
-export function PhotoGallery() {
+
+export function PhotoGallery({ lang }: { lang: Lang }) {
+  const t = translate(lang);
+  const photoGroups = photosFor(lang);
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
@@ -15,7 +18,7 @@ export function PhotoGallery() {
   const [current, setCurrent] = useState(0);
   const visibleGroups = photoGroups.filter(({ name }) => !group || name === group);
   const visiblePhotos = visibleGroups.flatMap(({ photos }) => [...photos]);
-  const [id, alt] = visiblePhotos[current] ?? photos[0];
+  const [id, alt] = visiblePhotos[current] ?? photoGroups[0].photos[0];
 
   function move(step: number) {
     setCurrent((index) => (index + step + visiblePhotos.length) % visiblePhotos.length);
@@ -24,11 +27,11 @@ export function PhotoGallery() {
   return (
     <section id="gallery" className="wrap gallery" aria-labelledby="gallery-title">
       <div className="section-heading">
-        <h2 id="gallery-title">Фотогалерея</h2>
-        <p>Номера, двор и фасад Archa Apart Hotel</p>
+        <h2 id="gallery-title">{t("Фотогалерея", "Photo gallery", "Сүрөттөр")}</h2>
+        <p>{t("Номера, двор и фасад Archa Apart Hotel", "Rooms, courtyard and exterior of Archa Apart Hotel", "Archa Apart Hotel бөлмөлөрү, короосу жана сырткы көрүнүшү")}</p>
       </div>
-      <div className="gallery-filters" role="group" aria-label="Разделы фотогалереи">
-        <button type="button" aria-pressed={group === null} onClick={() => setGroup(null)}>Все фото</button>
+      <div className="gallery-filters" role="group" aria-label={t("Разделы фотогалереи", "Gallery categories", "Бөлүмдөр")}>
+        <button type="button" aria-pressed={group === null} onClick={() => setGroup(null)}>{t("Все фото", "All photos", "Бардык сүрөттөр")}</button>
         {photoGroups.map(({ name }) => (
           <button type="button" key={name} aria-pressed={group === name}
             onClick={() => setGroup(name)}>{name}</button>
@@ -37,7 +40,7 @@ export function PhotoGallery() {
       <div className="gallery-grid">
         {visiblePhotos.map(([photoId, description], index) => (
           <button type="button" className="gallery-photo" key={photoId}
-            aria-label={`Открыть фото: ${description}`}
+            aria-label={`${t("Открыть фото","Open photo","Сүрөттү ачуу")}: ${description}`}
             onClick={(event) => {
               opener.current = event.currentTarget;
               setCurrent(index);
@@ -49,7 +52,7 @@ export function PhotoGallery() {
           </button>
         ))}
       </div>
-      <dialog ref={dialog} className="gallery-dialog" aria-label="Просмотр фотографии"
+      <dialog ref={dialog} className="gallery-dialog" aria-label={t("Просмотр фотографии", "Photo viewer", "Сүрөттү көрүү")}
         onClose={() => { setOpen(false); opener.current?.focus(); }}
         onKeyDown={(event) => {
           if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
@@ -58,15 +61,15 @@ export function PhotoGallery() {
           }
         }}>
         <div className="gallery-viewer">
-          <button type="button" className="gallery-close" aria-label="Закрыть просмотр"
+          <button type="button" className="gallery-close" aria-label={t("Закрыть просмотр", "Close", "Жабуу")}
             onClick={() => dialog.current?.close()} autoFocus><X /></button>
           <div className="gallery-full-photo">
             {open && <Image src={`/images/${id}.webp`} alt={alt} fill sizes="(max-width: 960px) 95vw, 960px" />}
           </div>
           <div className="gallery-controls">
-            <button type="button" onClick={() => move(-1)} aria-label="Предыдущее фото"><ChevronLeft /></button>
+            <button type="button" onClick={() => move(-1)} aria-label={t("Предыдущее фото", "Previous photo", "Мурунку сүрөт")}><ChevronLeft /></button>
             <p aria-live="polite">{alt} · {current + 1} / {visiblePhotos.length}</p>
-            <button type="button" onClick={() => move(1)} aria-label="Следующее фото"><ChevronRight /></button>
+            <button type="button" onClick={() => move(1)} aria-label={t("Следующее фото", "Next photo", "Кийинки сүрөт")}><ChevronRight /></button>
           </div>
         </div>
       </dialog>

@@ -1,45 +1,38 @@
 "use client";
 
 import type { CalendarDate } from "@internationalized/date";
-import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
-import {
-  Button, Calendar, CalendarCell, CalendarGrid, DateInput, DatePicker, DateSegment,
-  Dialog, Group, Heading, Label, Popover,
-} from "react-aria-components";
+import { CalendarDays } from "lucide-react";
+import { DatePicker, DateField, Calendar, Label } from "@heroui/react";
 
-export function BookingDatePicker({
-  label, minValue, onChange,
-}: {
+export function BookingDatePicker({ label, minValue, value, onChange }: {
   label: string;
   minValue: CalendarDate;
-  onChange?: (value: CalendarDate | null) => void;
+  value: CalendarDate | null;
+  onChange: (value: CalendarDate | null) => void;
 }) {
   return (
     <DatePicker<CalendarDate> className="booking-field" minValue={minValue}
-      onChange={onChange} isRequired granularity="day">
+      value={value} onChange={onChange} isRequired granularity="day">
       <Label>{label}</Label>
-      <Group className="booking-control booking-date">
-        <DateInput>{(segment) => <DateSegment segment={segment} />}</DateInput>
-        <Button className="booking-icon" aria-label={`Выбрать дату: ${label.toLowerCase()}`}>
-          <CalendarDays size={18} aria-hidden="true" />
-        </Button>
-      </Group>
-      <Popover className="booking-popover" placement="bottom start">
-        <Dialog className="booking-calendar" aria-label={label}>
-          <Calendar>
-            <header>
-              <Button slot="previous" className="booking-icon" aria-label="Предыдущий месяц">
-                <ChevronLeft size={18} aria-hidden="true" />
-              </Button>
-              <Heading />
-              <Button slot="next" className="booking-icon" aria-label="Следующий месяц">
-                <ChevronRight size={18} aria-hidden="true" />
-              </Button>
-            </header>
-            <CalendarGrid>{(date) => <CalendarCell date={date} />}</CalendarGrid>
-          </Calendar>
-        </Dialog>
-      </Popover>
+      <DateField.Group fullWidth>
+        <DateField.Input>{segment => <DateField.Segment segment={segment} />}</DateField.Input>
+        <DateField.Suffix>
+          <DatePicker.Trigger aria-label={label}><CalendarDays size={18} /></DatePicker.Trigger>
+        </DateField.Suffix>
+      </DateField.Group>
+      <DatePicker.Popover>
+        <Calendar aria-label={label}>
+          <Calendar.Header>
+            <Calendar.NavButton slot="previous" />
+            <Calendar.Heading />
+            <Calendar.NavButton slot="next" />
+          </Calendar.Header>
+          <Calendar.Grid>
+            <Calendar.GridHeader>{day => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}</Calendar.GridHeader>
+            <Calendar.GridBody>{date => <Calendar.Cell date={date} />}</Calendar.GridBody>
+          </Calendar.Grid>
+        </Calendar>
+      </DatePicker.Popover>
     </DatePicker>
   );
 }

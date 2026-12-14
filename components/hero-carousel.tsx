@@ -3,19 +3,20 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
+import { translate, type Lang } from "../lib/i18n";
+import { photosFor } from "../lib/photos";
+
 const slides = [
-  { src: "/images/hero-livingroom.webp", alt: "Гостиная апартаментов Archa с жёлтым диваном" },
-  { src: "/images/triple.webp", alt: "Трёхместный номер с отдельными кроватями" },
-  { src: "/images/covered-terrace.webp", alt: "Крытая терраса с большим столом и настольным теннисом" },
-  { src: "/images/kitchen.webp", alt: "Кухня апартаментов с плитой и холодильником" },
-  {
-    src: "/images/facade-day.webp",
-    alt: "Фасад Archa Apart Hotel и детская площадка днём",
-    fit: "contain",
-  },
+  { src: "/images/hero-livingroom.webp", photo: "hero" },
+  { src: "/images/triple.webp", photo: "triple" },
+  { src: "/images/covered-terrace.webp", photo: "covered-terrace" },
+  { src: "/images/kitchen.webp", photo: "kitchen" },
+  { src: "/images/facade-day.webp", photo: "facade-day", fit: "contain" },
 ];
 
-export function HeroCarousel() {
+export function HeroCarousel({ lang }: { lang: Lang }) {
+  const t = translate(lang);
+  const labels = Object.fromEntries(photosFor(lang).flatMap<readonly [string, string]>(group => [...group.photos]));
   const photos = useRef<HTMLDivElement>(null);
   const ready = useRef(new Set<number>());
   const [active, setActive] = useState(0);
@@ -68,10 +69,10 @@ export function HeroCarousel() {
   return (
     <>
       <div ref={photos} className="hero-photos">
-        {slides.map(({ src, alt, fit }, index) => loaded.includes(index) && (
+        {slides.map(({ src, photo, fit }, index) => loaded.includes(index) && (
           <div key={src} className="hero-slide" data-active={active === index} data-fit={fit}
             aria-hidden={active !== index}>
-            <Image className="hero-image" src={src} alt={alt} fill
+            <Image className="hero-image" src={src} alt={labels[photo]} fill
               sizes={fit === "contain" ? "(max-width: 640px) 260px, 395px" : "100vw"}
               onLoad={() => {
                 ready.current.add(index);
@@ -82,10 +83,10 @@ export function HeroCarousel() {
           </div>
         ))}
       </div>
-      <div className="hero-pagination" role="group" aria-label="Фотографии отеля">
+      <div className="hero-pagination" role="group" aria-label={t("Фотографии отеля","Hotel photos","Сүрөттөр")}>
         {slides.map((slide, index) => (
           <button key={slide.src} type="button" onClick={() => select(index)}
-            aria-label={`${slide.alt}. Показать фото и остановить автопоказ`}
+            aria-label={`${labels[slide.photo]}. ${t("Показать фото и остановить автопоказ", "Show photo and pause", "Сүрөттү ачып, авто көрсөтүүнү токтотуу")}`}
             aria-pressed={active === index}>
             <span aria-hidden="true" />
           </button>
