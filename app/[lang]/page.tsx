@@ -1,3 +1,4 @@
+import { Question, StayQuestions } from "../../components/stay-questions";
 import { CopyAddress } from "../../components/navigation";
 import { address, localized, translate, type PageProps } from "../../lib/i18n";
 import Image from "next/image";
@@ -121,47 +122,44 @@ export default async function Home({ params }: PageProps) {
         </nav>
       </section>
 
-      <section className="wrap rooms-section questions-section" data-reveal aria-labelledby="questions-title">
+      <section id="faq" className="wrap rooms-section questions-section" data-reveal aria-labelledby="questions-title">
         <div className="section-heading">
           <h2 id="questions-title">{t("Проживание и бронирование: частые вопросы", "Questions about your stay", "Көп берилүүчү суроолор")}</h2>
+          <a className="text-link question-contact" href={hotel.whatsapp}>
+            {t("Задать вопрос в WhatsApp", "Ask us on WhatsApp", "WhatsApp аркылуу суроо берүү")}
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
         </div>
-        <div className="stay-questions">
-          <details>
-            <summary>{t("Есть ли завтрак в отеле?", "Is breakfast available?", "Эртең мененки тамак барбы?")}</summary>
+        <StayQuestions>
+          <Question title={t("Есть ли завтрак в отеле?", "Is breakfast available?", "Эртең мененки тамак барбы?")}>
             <p>{t("Да, в Archa Apart Hotel есть завтрак. Уточните состав, время подачи и условия у администратора при бронировании.", "Yes. Ask our team about the menu, serving times and terms when booking.", "Ооба. Брондоодо менюну, убакытты жана шарттарды администратордон сураңыз.")}</p>
-          </details>
-          <details>
-            <summary>{t("Сколько стоит номер в гостинице?", "How much is a room?", "Бөлмөнүн баасы канча?")}</summary>
+          </Question>
+          <Question title={t("Сколько стоит номер в гостинице?", "How much is a room?", "Бөлмөнүн баасы канча?")}>
             <p>{t("Уточните стоимость проживания в Archa Apart Hotel на ваши даты: укажите заезд, выезд, категорию номера и число гостей. Администратор ответит в WhatsApp и подтвердит наличие мест. Отправка запроса ещё не означает подтверждение бронирования.", "Send your dates, preferred room and guest count. We’ll reply on WhatsApp with availability and rates. An enquiry does not confirm a booking.", "Келүү жана кетүү күндөрүн, бөлмөнү жана коноктордун санын жазыңыз. Баасын жана бош орундарды WhatsApp аркылуу билдиребиз. Бронду администратор ырастайт.")}</p>
             <a href="#booking" className="text-link">{t("Запросить цену и свободные даты →", "Ask for rates and availability →", "Бош орундарды жана бааны суроо →")}</a>
-          </details>
-          <details>
-            <summary>{t("Есть ли в номерах собственная кухня?", "Does each room have a kitchen?", "Ар бир бөлмөдө ашкана барбы?")}</summary>
+          </Question>
+          <Question title={t("Есть ли в номерах собственная кухня?", "Does each room have a kitchen?", "Ар бир бөлмөдө ашкана барбы?")}>
             <p>{t("Да. В апартаментах, семейном и трёхместном номерах есть кухня, где можно приготовить еду. Фотографии кухни и душевой есть на странице каждой категории.", "Yes. You can cook in all three room types. See kitchen and shower photos on each room page.", "Ооба. Үч түрүндө тең тамак жасай аласыз. Ар бир бөлмөнүн барагында ашкананын жана душтун сүрөттөрү бар.")}</p>
             <Link href={localized(lang, "/rooms/one-bedroom")} className="text-link">{t("Апартаменты с кухней в Бишкеке →", "Apartments with kitchens in Bishkek →", "Бишкектеги ашканасы бар батирлер →")}</Link>
-          </details>
-          <details>
-            <summary>{t("Подходит ли отель для проживания с детьми?", "Can we stay with children?", "Балдар менен келсе болобу?")}</summary>
+          </Question>
+          <Question title={t("Подходит ли отель для проживания с детьми?", "Can we stay with children?", "Балдар менен келсе болобу?")}>
             <p>{t("Для семейной поездки есть номер с двуспальной и двухъярусной кроватями, кухней и гостиной. Во дворе находится детская площадка. При бронировании сообщите число взрослых и возраст детей.", "The family room has a double bed, bunk beds, a kitchen and a living room. There’s a playground outside. Please tell us the number of adults and children’s ages.", "Үй-бүлөлүк бөлмөдө эки кишилик жана эки кабаттуу керебеттер, ашкана жана конок бөлмө бар. Короодо оюн аянтчасы бар. Чоңдордун санын жана балдардын жашын жазыңыз.")}</p>
             <Link href={localized(lang, "/rooms/family")} className="text-link">{t("Семейный номер →", "Family room →", "Үй-бүлөлүк бөлмө →")}</Link>
-          </details>
-          <details>
-            <summary>{t("Есть ли у гостиницы парковка?", "Is parking available?", "Унаа токтотуучу жай барбы?")}</summary>
+          </Question>
+          <Question title={t("Есть ли у гостиницы парковка?", "Is parking available?", "Унаа токтотуучу жай барбы?")}>
             <p>{t("На территории Archa Apart Hotel есть частная парковка. Если приезжаете на машине, уточните у администратора наличие места и въезд.", "We have private parking. Ask about spaces and the entrance before you drive here.", "Жеке унаа токтотуучу жай бар. Келерден мурун бош орунду жана кире беришти тактаңыз.")}</p>
-          </details>
-          <details>
-            <summary>{t("Как забронировать номер напрямую у отеля?", "How do I book directly?", "Кантип түз брондойм?")}</summary>
+          </Question>
+          <Question title={t("Как забронировать номер напрямую у отеля?", "How do I book directly?", "Кантип түз брондойм?")}>
             <p>{t("Заполните форму на сайте: она подготовит сообщение в WhatsApp. Также можно позвонить по номеру", "Fill in the form to prepare a WhatsApp message or call", "WhatsApp билдирүүсүн даярдоо үчүн форманы толтуруңуз же чалыңыз")} {hotel.phone}.
               {t("Даты, стоимость и условия проживания подтвердит администратор.", "Our team will confirm dates, rates and terms.", "Күндөрдү, бааны жана шарттарды администратор ырастайт.")}</p>
             <a href={`tel:${hotel.phone.replace(/\s/g, "")}`} className="text-link">{t("Позвонить в отель →", "Call the hotel →", "Чалуу →")}</a>
-          </details>
-          <details>
-            <summary>{t("Где найти отель на карте Бишкека?", "Where is the hotel?", "Мейманкана кайда жайгашкан?")}</summary>
+          </Question>
+          <Question title={t("Где найти отель на карте Бишкека?", "Where is the hotel?", "Мейманкана кайда жайгашкан?")}>
             <p>{t("Адрес гостиницы:", "Address", "Дарек")} {address(lang)}.
               {t("В разделе «Как добраться» есть ссылки на 2ГИС, Google Maps и Яндекс Карты.", "Open the directions section for 2GIS, Google Maps and Yandex Maps.", "Жол картасы бөлүмүнөн 2GIS, Google Maps жана Яндекс Карталарды ачыңыз.")}</p>
             <a href="#location" className="text-link">{t("Показать отель на карте →", "Show on map →", "Картадан көрүү →")}</a>
-          </details>
-        </div>
+          </Question>
+        </StayQuestions>
       </section>
 
       <BookingSection lang={lang} />
