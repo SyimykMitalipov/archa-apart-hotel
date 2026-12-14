@@ -1,14 +1,16 @@
 "use client";
 
+import type { BookingProps } from "./booking-form";
+import { translate } from "../lib/i18n";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 
 const BookingForm = dynamic(
   () => import("./booking-form").then((module) => module.BookingForm),
-  { loading: () => <p role="status">Загружаем форму…</p> },
+  { loading: () => <p role="status">…</p> },
 );
 
-export function DeferredBookingForm({ whatsapp, room }: { whatsapp: string; room?: string }) {
+export function DeferredBookingForm(props: BookingProps) {
   const container = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -25,10 +27,10 @@ export function DeferredBookingForm({ whatsapp, room }: { whatsapp: string; room
   }, []);
 
   return (
-    <div ref={container} className="deferred-booking">
-      {visible ? <BookingForm whatsapp={whatsapp} room={room} /> : (
+    <div ref={container} className={props.compact ? "quick-form" : "deferred-booking"}>
+      {visible ? <BookingForm {...props} /> : (
         <button className="button" type="button" onClick={() => setVisible(true)}>
-          Выбрать даты
+          {translate(props.lang)("Выбрать даты", "Choose dates", "Күндөрдү тандоо")}
         </button>
       )}
     </div>

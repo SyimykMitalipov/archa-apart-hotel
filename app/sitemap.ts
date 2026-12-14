@@ -1,3 +1,4 @@
+import { locales, localized } from "../lib/i18n";
 import type { MetadataRoute } from "next";
 import { posts } from "../lib/blog";
 import { rooms } from "../lib/hotel";
@@ -10,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...rooms.map(({ slug }) => `/rooms/${slug}`),
     "/blog",
     ...posts.map(({ slug }) => `/blog/${slug}`),
-  ].map((path) => ({
-    url: new URL(path, siteOrigin).href,
-  }));
+  ].flatMap(path => locales.map(lang => ({
+    url: new URL(localized(lang, path), siteOrigin).href,
+  })));
 }
